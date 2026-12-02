@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: user-ms
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
