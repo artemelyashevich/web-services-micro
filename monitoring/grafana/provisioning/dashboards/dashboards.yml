@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: real-estate
+    folder: Real Estate
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

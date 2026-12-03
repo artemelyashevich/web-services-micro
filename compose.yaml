@@ -1,0 +1,173 @@
+x-app: &app
+  image: real-estate-app:local
+  build: .
+  restart: on-failure
+
+x-app-env: &app-env
+  DB_USERNAME: estate
+  DB_PASSWORD: ${DB_PASSWORD:-estate-local-db}
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-estate-access-only-change-this-secret}
+  JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-estate-refresh-only-change-this-secret}
+  GRPC_TOKEN: ${GRPC_TOKEN:-local-estate-grpc-only-change-this-token}
+
+x-rabbit-env: &rabbit-env
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USERNAME: estate
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-estate-local-broker}
+
+x-db: &db
+  image: postgres:17-alpine
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U estate -d \"$$POSTGRES_DB\""]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+x-db-env: &db-env
+  POSTGRES_USER: estate
+  POSTGRES_PASSWORD: ${DB_PASSWORD:-estate-local-db}
+
+services:
+  user-ms:
+    <<: *app
+    command: ["java", "-jar", "/app/user-ms.jar"]
+    environment:
+      <<: *app-env
+      DB_URL: jdbc:postgresql://user-db:5432/user_db
+      GRPC_PORT: 9090
+    depends_on:
+      user-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  property-ms:
+    <<: *app
+    command: ["java", "-jar", "/app/property-ms.jar"]
+    environment:
+      <<: *app-env
+      DB_URL: jdbc:postgresql://property-db:5432/property_db
+      GRPC_PORT: 9090
+      REDIS_HOST: redis
+    depends_on:
+      property-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8082:8082"
+
+  rental-ms:
+    <<: *app
+    command: ["java", "-jar", "/app/rental-ms.jar"]
+    environment:
+      <<: [*app-env, *rabbit-env]
+      DB_URL: jdbc:postgresql://rental-db:5432/rental_db
+      USERS_GRPC_TARGET: user-ms:9090
+      PROPERTIES_GRPC_TARGET: property-ms:9090
+    depends_on:
+      rental-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8083:8083"
+
+  payment-ms:
+    <<: *app
+    command: ["java", "-jar", "/app/payment-ms.jar"]
+    environment:
+      <<: [*app-env, *rabbit-env]
+      DB_URL: jdbc:postgresql://payment-db:5432/payment_db
+    depends_on:
+      payment-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8084:8084"
+
+  user-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      POSTGRES_DB: user_db
+    volumes:
+      - user-data:/var/lib/postgresql/data
+
+  property-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      POSTGRES_DB: property_db
+    volumes:
+      - property-data:/var/lib/postgresql/data
+
+  rental-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      POSTGRES_DB: rental_db
+    volumes:
+      - rental-data:/var/lib/postgresql/data
+
+  payment-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      POSTGRES_DB: payment_db
+    volumes:
+      - payment-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    hostname: estate-rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: estate
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-estate-local-broker}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    ports:
+      - "127.0.0.1:15672:15672"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/services-overview.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+
+volumes:
+  user-data:
+  property-data:
+  rental-data:
+  payment-data:
+  rabbit-data:
+  prometheus-data:
+  grafana-data:

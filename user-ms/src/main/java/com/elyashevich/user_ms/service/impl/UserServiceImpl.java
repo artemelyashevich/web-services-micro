@@ -1,6 +1,6 @@
 package com.elyashevich.user_ms.service.impl;
 
-import com.elyashevich.user_ms.model.User;
+import com.elyashevich.dto.user.User;
 import com.elyashevich.user_ms.repository.UserRepository;
 import com.elyashevich.user_ms.service.UserService;
 import java.util.Optional;
@@ -15,7 +15,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User save(User user) {
-        return userRepository.save(user);
+        return userRepository.saveAndFlush(user);
     }
 
     @Override

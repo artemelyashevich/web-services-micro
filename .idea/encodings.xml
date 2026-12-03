@@ -2,8 +2,12 @@
 <project version="4">
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/dto/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/inernal-utills/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parent/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parent/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/payment-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/property-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/rental-ms/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/user-ms/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/utills/src/main/java" charset="UTF-8" />
   </component>

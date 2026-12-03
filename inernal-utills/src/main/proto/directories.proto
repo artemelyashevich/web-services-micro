@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package realestate.internal.v1;
+option java_package = "com.elyashevich.internal.grpc";
+option java_multiple_files = true;
+
+service UserDirectory {
+  rpc GetUser(UserRequest) returns (UserReply);
+}
+service PropertyCatalog {
+  rpc GetProperty(PropertyRequest) returns (PropertyReply);
+}
+
+message UserRequest { string user_id = 1; }
+message UserReply { string user_id = 1; }
+
+message PropertyRequest { string property_id = 1; }
+message PropertyReply {
+  string property_id = 1;
+  string owner_id = 2;
+  int64 daily_price_cents = 3;
+}

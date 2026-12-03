@@ -1,6 +1,6 @@
 package com.elyashevich.user_ms.service;
 
-import com.elyashevich.user_ms.model.User;
+import com.elyashevich.dto.user.User;
 import java.util.Optional;
 
 public interface UserService {

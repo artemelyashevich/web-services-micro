@@ -5,9 +5,8 @@ import com.elyashevich.user_ms.dto.auth.UserLoginRequest;
 import com.elyashevich.user_ms.dto.auth.UserRegistrationRequest;
 
 public interface UserAuthenticationService {
+
     UserAuthResponse registration(UserRegistrationRequest registrationRequest);
 
     UserAuthResponse login(UserLoginRequest loginRequest);
-
-    void logout();
 }

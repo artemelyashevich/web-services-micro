@@ -30,10 +30,6 @@
             <version>${redisson.version}</version>
         </dependency>
         <dependency>
-            <groupId>tools.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-        </dependency>
-        <dependency>
             <artifactId>spring-web</artifactId>
             <groupId>org.springframework</groupId>
         </dependency>
@@ -121,12 +117,6 @@
             <groupId>org.springframework.boot</groupId>
         </dependency>
 
-        <!-- MetricService; services bring it with spring-boot-starter-actuator -->
-        <dependency>
-            <artifactId>micrometer-core</artifactId>
-            <groupId>io.micrometer</groupId>
-            <optional>true</optional>
-        </dependency>
         <dependency>
             <artifactId>micrometer-core</artifactId>
             <groupId>io.micrometer</groupId>

@@ -1,6 +1,48 @@
+server:
+  port: ${SERVER_PORT:8081}
+
 spring:
   application:
     name: user-ms
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/user_db}
+    username: ${DB_USERNAME:estate}
+    password: ${DB_PASSWORD:estate}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  health:
+    redis:
+      enabled: false
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+app:
+  auth:
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  grpc:
+    port: ${GRPC_PORT:9091}
+    token: ${GRPC_TOKEN}
