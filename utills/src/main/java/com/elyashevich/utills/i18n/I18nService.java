@@ -1,6 +1,6 @@
 package com.elyashevich.utills.i18n;
 
-import com.rentalert.common.util.auth.HeaderUtil;
+import com.elyashevich.utills.auth.HeaderUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;

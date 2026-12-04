@@ -1,0 +1,6 @@
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/CommunicationMsApplicationTest.java
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/messaging/NotificationListenerTest.java
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/messaging/OtpCommandListenerTest.java
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/notification/NotificationDeliveryQueriesTest.java
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/notification/NotificationPipelineTest.java
+/home/elyashevich/Documents/real-estate/communication-ms/src/test/java/com/elyashevich/communication_ms/otp/RedisOtpServiceTest.java

@@ -33,8 +33,13 @@
     </properties>
 
     <modules>
+        <module>../config-server</module>
+        <module>../discovery</module>
+        <module>../gateway</module>
         <module>../user-ms</module>
+        <module>../communication-ms</module>
         <module>../utills</module>
+        <module>../rabbit-utills</module>
         <module>../dto</module>
     </modules>
 
@@ -70,6 +75,12 @@
 
     <dependencyManagement>
         <dependencies>
+
+            <dependency>
+                <artifactId>rabbit-utills</artifactId>
+                <groupId>com.elyashevich</groupId>
+                <version>${revision}</version>
+            </dependency>
 
             <dependency>
                 <artifactId>utills</artifactId>

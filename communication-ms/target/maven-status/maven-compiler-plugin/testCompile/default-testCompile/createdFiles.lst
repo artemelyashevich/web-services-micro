@@ -1,0 +1,6 @@
+com/elyashevich/communication_ms/messaging/NotificationListenerTest.class
+com/elyashevich/communication_ms/notification/NotificationDeliveryQueriesTest.class
+com/elyashevich/communication_ms/otp/RedisOtpServiceTest.class
+com/elyashevich/communication_ms/CommunicationMsApplicationTest.class
+com/elyashevich/communication_ms/messaging/OtpCommandListenerTest.class
+com/elyashevich/communication_ms/notification/NotificationPipelineTest.class

@@ -23,6 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -30,14 +31,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Slf4j
-@Service
 @RequiredArgsConstructor
 public class UserSessionServiceImpl implements UserSessionService {
 
     private static final long MINIMUM_TTL_SECONDS = 60;
 
     private final JwtService jwtService;
-    private final HttpServletRequest httpServletRequest;
+    @Autowired
+    private HttpServletRequest httpServletRequest;
     private final CacheService cacheService;
 
     @Override

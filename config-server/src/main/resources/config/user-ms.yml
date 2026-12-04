@@ -1,0 +1,32 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${USER_DB_URL:${DB_URL:jdbc:postgresql://localhost:5440/identity}}
+    username: ${USER_DB_USER:${DB_USERNAME:identity_ms}}
+    password: ${USER_DB_PASSWORD:${DB_PASSWORD:identity_ms_pass}}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    connection-timeout: 5s
+
+app:
+  auth:
+    access-secret: ${AUTH_ACCESS_SECRET:${APP_AUTH_ACCESS_SECRET:default_secret_key_must_be_at_least_32_bytes_long!}}
+    refresh-secret: ${AUTH_REFRESH_SECRET:${APP_AUTH_REFRESH_SECRET:default_refresh_secret_must_be_at_least_32_bytes!}}
+    expiration-seconds: ${AUTH_EXPIRATION_SECONDS:3600}
+  crypto:
+    aes-key: ${APP_CRYPTO_AES_KEY:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+    hmac-key: ${APP_CRYPTO_HMAC_KEY:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+  otp:
+    enabled: true
+

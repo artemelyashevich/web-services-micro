@@ -17,6 +17,10 @@
     <dependencies>
         <dependency>
             <groupId>com.elyashevich</groupId>
+            <artifactId>rabbit-utills</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.elyashevich</groupId>
             <artifactId>dto</artifactId>
         </dependency>
         <dependency>
@@ -46,11 +50,6 @@
         <dependency>
             <artifactId>spring-security-core</artifactId>
             <groupId>org.springframework.security</groupId>
-        </dependency>
-
-        <dependency>
-            <artifactId>jackson-databind</artifactId>
-            <groupId>tools.jackson.core</groupId>
         </dependency>
 
         <dependency>
@@ -121,12 +120,6 @@
             <groupId>org.springframework.boot</groupId>
         </dependency>
 
-        <!-- MetricService; services bring it with spring-boot-starter-actuator -->
-        <dependency>
-            <artifactId>micrometer-core</artifactId>
-            <groupId>io.micrometer</groupId>
-            <optional>true</optional>
-        </dependency>
         <dependency>
             <artifactId>micrometer-core</artifactId>
             <groupId>io.micrometer</groupId>

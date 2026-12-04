@@ -1,0 +1,4 @@
+com/elyashevich/utills/configuration/JwtAutoConfigurationTest.class
+com/elyashevich/utills/communication/RabbitOtpServiceTest.class
+com/elyashevich/utills/communication/RabbitNotificationPublisherTest.class
+com/elyashevich/utills/auth/JwtServiceImplTest.class

@@ -20,6 +20,7 @@
         <awssdk.version>2.46.7</awssdk.version>
         <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
         <java.version>25</java.version>
+        <jnats.version>2.21.1</jnats.version>
         <jwt.version>0.11.5</jwt.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
@@ -32,8 +33,13 @@
     </properties>
 
     <modules>
+        <module>../config-server</module>
+        <module>../discovery</module>
+        <module>../gateway</module>
         <module>../user-ms</module>
+        <module>../communication-ms</module>
         <module>../utills</module>
+        <module>../rabbit-utills</module>
         <module>../dto</module>
     </modules>
 
@@ -69,6 +75,12 @@
 
     <dependencyManagement>
         <dependencies>
+
+            <dependency>
+                <artifactId>rabbit-utills</artifactId>
+                <groupId>com.elyashevich</groupId>
+                <version>0.0.1-SNAPSHOT</version>
+            </dependency>
 
             <dependency>
                 <artifactId>utills</artifactId>
@@ -124,12 +136,6 @@
                 <artifactId>lombok-mapstruct-binding</artifactId>
                 <groupId>org.projectlombok</groupId>
                 <version>${lombok-mapstruct-binding.version}</version>
-            </dependency>
-
-            <dependency>
-                <artifactId>redisson</artifactId>
-                <groupId>org.redisson</groupId>
-                <version>${redisson.version}</version>
             </dependency>
 
             <dependency>

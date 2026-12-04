@@ -1,0 +1,37 @@
+package com.elyashevich.utills.auth;
+
+import com.elyashevich.dto.exception.AppException;
+import com.elyashevich.dto.user.UserSession;
+import com.elyashevich.utills.configuration.AuthProperties;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+class JwtServiceImplTest {
+
+    private static final String SECRET = "test-only-key-with-at-least-thirty-two-bytes";
+    private final JwtService service = new JwtServiceImpl(new AuthProperties(SECRET, SECRET, 3600));
+
+    @Test
+    void successiveRefreshTokensAreUnique() {
+        UserSession session = UserSession.builder().id(UUID.randomUUID()).build();
+        assertNotEquals(service.generateToken(session, JwtType.REFRESH),
+            service.generateToken(session, JwtType.REFRESH));
+    }
+
+    @Test
+    void malformedSubjectIsUnauthorized() {
+        String token = Jwts.builder().setSubject("invalid-uuid")
+            .setExpiration(new Date(System.currentTimeMillis() + 60000))
+            .signWith(Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8)), SignatureAlgorithm.HS256)
+            .compact();
+        assertThrows(AppException.class, () -> service.extractUserId(token));
+    }
+}

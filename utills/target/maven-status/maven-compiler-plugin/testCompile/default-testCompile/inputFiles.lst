@@ -1,0 +1,4 @@
+/home/elyashevich/Documents/real-estate/utills/src/test/java/com/elyashevich/utills/auth/JwtServiceImplTest.java
+/home/elyashevich/Documents/real-estate/utills/src/test/java/com/elyashevich/utills/communication/RabbitNotificationPublisherTest.java
+/home/elyashevich/Documents/real-estate/utills/src/test/java/com/elyashevich/utills/communication/RabbitOtpServiceTest.java
+/home/elyashevich/Documents/real-estate/utills/src/test/java/com/elyashevich/utills/configuration/JwtAutoConfigurationTest.java

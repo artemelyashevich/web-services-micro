@@ -1,0 +1,44 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${COMMUNICATION_DB_URL:${DB_URL:jdbc:postgresql://localhost:5440/communication}}
+    username: ${COMMUNICATION_DB_USER:${DB_USERNAME:communication_ms}}
+    password: ${COMMUNICATION_DB_PASSWORD:${DB_PASSWORD:communication_ms_pass}}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    connection-timeout: 5s
+
+app:
+  communication:
+    enabled: true
+  notification:
+    from: ${SMTP_FROM:no-reply@localhost}
+    email-from: ${SMTP_FROM:no-reply@localhost}
+  otp:
+    enabled: true
+    ttl: 5m
+    resend-cooldown: 1m
+    confirmation-ttl: 10m
+    daily-window: 1d
+    max-attempts: 5
+    daily-request-limit: 20
+    daily-failure-limit: 20

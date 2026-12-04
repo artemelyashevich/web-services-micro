@@ -60,6 +60,7 @@ public class JwtServiceImpl implements JwtService {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + lifetime);
         return Jwts.builder()
+            .setId(UUID.randomUUID().toString())
             .setSubject(userProfile.getId().toString())
             .addClaims(Map.of("role", userProfile.getRole()))
             .setIssuedAt(now)
@@ -92,7 +93,7 @@ public class JwtServiceImpl implements JwtService {
         }
         try {
             return UUID.fromString(subject);
-        } catch (NumberFormatException e) {
+        } catch (IllegalArgumentException e) {
             throw new AppException(AppExceptionCode.EX401);
         }
     }
@@ -119,25 +120,25 @@ public class JwtServiceImpl implements JwtService {
             validateClaimsContent(claims);
             return claims;
         } catch (ExpiredJwtException e) {
-            log.warn("Token has expired: {}", e.getMessage());
+            log.warn("Token has expired");
             throw new AppException(AppExceptionCode.EX401);
         } catch (UnsupportedJwtException e) {
-            log.error("Unsupported JWT: {}", e.getMessage());
+            log.error("Unsupported JWT");
             throw new AppException(AppExceptionCode.EX401);
         } catch (MalformedJwtException e) {
-            log.error("Malformed JWT: {}", e.getMessage());
+            log.error("Malformed JWT");
             throw new AppException(AppExceptionCode.EX401);
         } catch (SignatureException e) {
-            log.error("Invalid JWT signature: {}", e.getMessage());
+            log.error("Invalid JWT signature");
             throw new AppException(AppExceptionCode.EX401);
         } catch (JwtException e) {
-            log.error("JWT validation failed: {}", e.getMessage());
+            log.error("JWT validation failed");
             throw new AppException(AppExceptionCode.EX401);
         } catch (IllegalArgumentException e) {
-            log.error("Invalid JWT argument: {}", e.getMessage());
+            log.error("Invalid JWT argument");
             throw new AppException(AppExceptionCode.EX401);
         } catch (Exception e) {
-            log.error("Unexpected error during JWT parsing", e);
+            log.error("Unexpected error during JWT parsing");
             throw new AppException(AppExceptionCode.EX401);
         }
     }
