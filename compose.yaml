@@ -37,9 +37,12 @@ services:
       DB_URL: jdbc:postgresql://user-db:5432/user_db
       GRPC_PORT: 9090
       COMMUNICATION_GRPC_TARGET: communication-ms:9090
+      REDIS_HOST: redis
     depends_on:
       user-db:
         condition: service_healthy
+      redis:
+        condition: service_started
       discovery:
         condition: service_started
     ports:
@@ -71,11 +74,14 @@ services:
       DB_URL: jdbc:postgresql://rental-db:5432/rental_db
       USERS_GRPC_TARGET: user-ms:9090
       PROPERTIES_GRPC_TARGET: property-ms:9090
+      REDIS_HOST: redis
     depends_on:
       rental-db:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+      redis:
+        condition: service_started
       discovery:
         condition: service_started
     ports:
@@ -87,11 +93,14 @@ services:
     environment:
       <<: [*app-env, *rabbit-env]
       DB_URL: jdbc:postgresql://payment-db:5432/payment_db
+      REDIS_HOST: redis
     depends_on:
       payment-db:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+      redis:
+        condition: service_started
       discovery:
         condition: service_started
     ports:

@@ -34,7 +34,7 @@ public class UserProfileService {
     public ProfileResponse replace(UUID id, ProfileRequest request) {
         User user = findUser(id);
         UserProfile profile = profiles.findById(id)
-            .orElseGet(() -> UserProfile.builder().user(user).userId(id).build());
+            .orElseGet(() -> UserProfile.builder().userId(id).build());
         profile.setFirstName(request.firstName().strip());
         profile.setLastName(request.lastName().strip());
         profile.setPhone(request.phone());

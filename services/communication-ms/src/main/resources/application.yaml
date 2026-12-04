@@ -5,6 +5,11 @@ spring:
     import: optional:configserver:http://127.0.0.1:8888
   main:
     web-application-type: none
+  cloud:
+    service-registry:
+      auto-registration:
+        # This non-web gRPC worker has no HTTP server lifecycle for Eureka to register.
+        enabled: false
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
   datasource:
@@ -14,7 +19,7 @@ spring:
   data:
     redis:
       host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6400}
+      port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:}
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
