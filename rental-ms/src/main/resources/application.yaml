@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8083}
+spring:
+  application:
+    name: rental-ms
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+      - org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5435/rental_db}
+    username: ${DB_USERNAME:estate}
+    password: ${DB_PASSWORD:estate}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:estate}
+    password: ${RABBITMQ_PASSWORD:estate}
+    connection-timeout: 3s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 1
+logging:
+  structured:
+    format:
+      console: ecs
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,rabbit
+  health:
+    redis:
+      enabled: false
+  metrics:
+    tags:
+      application: ${spring.application.name}
+app:
+  auth:
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  grpc:
+    token: ${GRPC_TOKEN}
+    users-target: ${USERS_GRPC_TARGET:localhost:9091}
+    properties-target: ${PROPERTIES_GRPC_TARGET:localhost:9092}

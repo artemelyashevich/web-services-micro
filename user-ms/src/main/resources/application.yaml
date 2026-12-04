@@ -1,8 +1,17 @@
+server:
+  port: ${SERVER_PORT:8081}
+
 spring:
   application:
     name: user-ms
-  config:
-    import: optional:configserver:http://127.0.0.1:8888
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/user_db}
+    username: ${DB_USERNAME:estate}
+    password: ${DB_PASSWORD:estate}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
   rabbitmq:
@@ -15,14 +24,34 @@ spring:
     publisher-returns: true
     connection-timeout: 5s
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  health:
+    redis:
+      enabled: false
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  structured:
+    format:
+      console: ecs
+
 app:
   auth:
-    access-secret: ${AUTH_ACCESS_SECRET:${APP_AUTH_ACCESS_SECRET:default_secret_key_must_be_at_least_32_bytes_long!}}
-    refresh-secret: ${AUTH_REFRESH_SECRET:${APP_AUTH_REFRESH_SECRET:default_refresh_secret_must_be_at_least_32_bytes!}}
-    expiration-seconds: ${AUTH_EXPIRATION_SECONDS:3600}
-  communication:
-    enabled: true
-    rpc-timeout: 5s
-    publish-timeout: 5s
-  otp:
-    enabled: true
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  grpc:
+    port: ${GRPC_PORT:9091}
+    token: ${GRPC_TOKEN}

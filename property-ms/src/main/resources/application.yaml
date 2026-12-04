@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: property-ms
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/property_db}
+    username: ${DB_USERNAME:estate}
+    password: ${DB_PASSWORD:estate}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      connect-timeout: 500ms
+      timeout: 500ms
+server:
+  port: ${SERVER_PORT:8082}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+  metrics:
+    tags:
+      application: ${spring.application.name}
+logging:
+  structured:
+    format:
+      console: ecs
+app:
+  auth:
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  grpc:
+    port: ${GRPC_PORT:9092}
+    token: ${GRPC_TOKEN}

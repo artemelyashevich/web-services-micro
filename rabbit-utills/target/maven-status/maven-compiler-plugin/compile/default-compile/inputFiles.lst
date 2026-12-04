@@ -1,9 +1,0 @@
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/RabbitTransportException.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/codec/RabbitJsonCodec.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/configuration/AbstractRabbitListenerConfiguration.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/configuration/AbstractRabbitProducerConfiguration.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/configuration/AbstractRabbitTopologyConfiguration.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/consumer/AbstractIdempotentRabbitConsumer.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/consumer/IdempotencyStore.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/consumer/RedisIdempotencyStore.java
-/home/elyashevich/Documents/real-estate/rabbit-utills/src/main/java/com/elyashevich/rabbit_utills/producer/AbstractRabbitProducer.java

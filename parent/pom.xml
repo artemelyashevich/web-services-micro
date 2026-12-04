@@ -19,11 +19,13 @@
     <properties>
         <awssdk.version>2.46.7</awssdk.version>
         <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
+        <grpc-java.version>1.70.0</grpc-java.version>
         <java.version>25</java.version>
         <jnats.version>2.21.1</jnats.version>
         <jwt.version>0.11.5</jwt.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
+        <protobuf-java.version>4.29.3</protobuf-java.version>
         <redisson.version>3.52.0</redisson.version>
         <resilience4j.version>2.4.0</resilience4j.version>
         <revision>0.0.1-SNAPSHOT</revision>
@@ -41,6 +43,10 @@
         <module>../utills</module>
         <module>../rabbit-utills</module>
         <module>../dto</module>
+        <module>../inernal-utills</module>
+        <module>../property-ms</module>
+        <module>../rental-ms</module>
+        <module>../payment-ms</module>
     </modules>
 
     <dependencies>
@@ -78,6 +84,12 @@
 
             <dependency>
                 <artifactId>rabbit-utills</artifactId>
+                <groupId>com.elyashevich</groupId>
+                <version>${revision}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>inernal-utills</artifactId>
                 <groupId>com.elyashevich</groupId>
                 <version>${revision}</version>
             </dependency>
@@ -194,9 +206,17 @@
         </pluginManagement>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>-javaagent:"${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"</argLine>
+                </configuration>
+            </plugin>
+            <plugin>
                 <artifactId>flatten-maven-plugin</artifactId>
                 <configuration>
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    <outputDirectory>${project.build.directory}</outputDirectory>
                     <updatePomFile>true</updatePomFile>
                 </configuration>
                 <executions>

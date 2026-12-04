@@ -1,0 +1,8 @@
+.git
+.idea
+.agents
+.codex
+.aws
+.env
+**/target
+**/.flattened-pom.xml
