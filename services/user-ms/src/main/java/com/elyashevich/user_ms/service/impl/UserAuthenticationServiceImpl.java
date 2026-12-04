@@ -61,6 +61,7 @@ public class UserAuthenticationServiceImpl implements UserAuthenticationService 
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered", exception);
         }
         profiles.save(UserProfile.builder()
+            .user(user)
             .userId(user.getId())
             .firstName(request.firstName().strip())
             .lastName(request.lastName().strip())

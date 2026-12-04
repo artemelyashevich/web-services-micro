@@ -33,8 +33,9 @@ docker compose up --build -d
 | Пользователи | `GET`, `PUT /api/users/me` | Для обновления передайте `firstName`, `lastName`, опционально `phone`, `avatarUrl`, `bio` |
 | Каталог | `GET /api/properties` | Фильтры `q`, `city`, `minPriceCents`, `maxPriceCents`. Сортировка `NEWEST`, `PRICE_ASC`, `PRICE_DESC`. Параметры `page`, `size` |
 | Каталог | `GET /api/properties/{id}` | Карточка объекта |
-| Каталог | `POST /api/properties`, `PUT /api/properties/{id}` | `title`, `description`, `city`, `address`, `dailyPriceCents`. Изменение доступно владельцу |
-| Каталог | `DELETE /api/properties/{id}` | Владелец скрывает объект из каталога, история аренд сохраняется |
+| Каталог | `GET /api/properties/mine` | Только `LANDLORD`: активные объявления текущего пользователя, определённого по JWT; параметры `page`, `size`, сортировка `NEWEST` |
+| Каталог | `POST /api/properties`, `PUT /api/properties/{id}` | `title`, `description`, `city`, `address`, `dailyPriceCents`. Только `LANDLORD`; изменение дополнительно проверяет владельца объекта |
+| Каталог | `DELETE /api/properties/{id}` | Владелец с ролью `LANDLORD` скрывает объект из каталога, история аренд сохраняется |
 | Аренда | `POST /api/rentals` | `propertyId`, `startDate`, `endDate` в формате `YYYY-MM-DD` |
 | Аренда | `GET /api/rentals`, `GET /api/rentals/{id}` | Аренды владельца или арендатора. Для списка доступны `page`, `size` |
 | Аренда | `POST /api/rentals/{id}/cancel` | Отмена брони в статусе `RESERVED` |

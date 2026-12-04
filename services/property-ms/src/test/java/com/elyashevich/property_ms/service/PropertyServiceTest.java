@@ -2,6 +2,8 @@ package com.elyashevich.property_ms.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -14,10 +16,18 @@ import com.elyashevich.property_ms.dto.PropertyView;
 import com.elyashevich.property_ms.model.Property;
 import com.elyashevich.property_ms.repository.PropertyRepository;
 import com.elyashevich.property_ms.repository.PropertySearch;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -29,6 +39,43 @@ class PropertyServiceTest {
     private final PropertyRepository properties = mock(PropertyRepository.class);
     private final PropertyCache cache = mock(PropertyCache.class);
     private final PropertyService service = new PropertyService(properties, cache);
+
+    @Test
+    void rejectsAnonymousOwnedSearchBeforeQueryingTheDatabase() {
+        assertThatThrownBy(() -> service.searchOwned(null, 0, 12))
+            .isInstanceOfSatisfying(ResponseStatusException.class,
+                exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED));
+        verifyNoInteractions(properties);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void ownedSearchFiltersByAuthenticatedOwnerAndExcludesHiddenListings() {
+        PageRequest page = PageRequest.of(2, 12, PropertySort.NEWEST.order());
+        when(properties.findAll(any(Specification.class), eq(page))).thenReturn(Page.empty(page));
+
+        var result = service.searchOwned(OWNER_ID, 2, 12);
+
+        assertThat(result.page()).isEqualTo(2);
+        assertThat(result.size()).isEqualTo(12);
+        ArgumentCaptor<Specification<Property>> specification = ArgumentCaptor.forClass(Specification.class);
+        verify(properties).findAll(specification.capture(), eq(page));
+        Root<Property> root = mock(Root.class);
+        CriteriaBuilder builder = mock(CriteriaBuilder.class);
+        Path<Object> owner = mock(Path.class);
+        Path<Object> deleted = mock(Path.class);
+        Predicate activePredicate = mock(Predicate.class);
+        Predicate ownerPredicate = mock(Predicate.class);
+        when(root.get("ownerId")).thenReturn(owner);
+        when(root.get("deletedAt")).thenReturn(deleted);
+        when(builder.isNull(deleted)).thenReturn(activePredicate);
+        when(builder.equal(owner, OWNER_ID)).thenReturn(ownerPredicate);
+
+        specification.getValue().toPredicate(root, null, builder);
+
+        verify(builder).isNull(deleted);
+        verify(builder).equal(owner, OWNER_ID);
+    }
 
     @Test
     void rejectsMutationBySomeoneOtherThanTheOwner() {

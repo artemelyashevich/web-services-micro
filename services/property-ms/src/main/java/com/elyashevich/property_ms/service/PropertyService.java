@@ -34,6 +34,17 @@ public class PropertyService {
         return PropertyPage.from(properties.findAll(search.specification(), PageRequest.of(page, size, sort.order())));
     }
 
+    /** Returns one page of the caller's active listings without scanning the public catalog. */
+    @Transactional(readOnly = true)
+    public PropertyPage searchOwned(UUID ownerId, int page, int size) {
+        if (ownerId == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
+        }
+        var active = new PropertySearch(null, null, null, null).specification();
+        var owned = active.and((root, query, cb) -> cb.equal(root.get("ownerId"), ownerId));
+        return PropertyPage.from(properties.findAll(owned, PageRequest.of(page, size, PropertySort.NEWEST.order())));
+    }
+
     public PropertyView get(UUID id) {
         // Read the active revision first so concurrent mutations cannot repopulate the current cache key with old data.
         long version = properties.findActiveVersion(id).orElseThrow(this::notFound);

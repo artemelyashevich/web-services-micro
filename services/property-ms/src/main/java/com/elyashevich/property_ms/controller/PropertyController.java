@@ -52,6 +52,16 @@ public class PropertyController {
         return service.search(new PropertySearch(q, city, minPriceCents, maxPriceCents), sort, page, size);
     }
 
+    /** Returns active listings belonging to the authenticated user; the owner cannot be supplied by the caller. */
+    @GetMapping("/mine")
+    public PropertyPage mine(
+        @AuthenticationPrincipal UUID ownerId,
+        @RequestParam(defaultValue = "0") @Min(0) @Max(1_000_000) int page,
+        @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size
+    ) {
+        return service.searchOwned(ownerId, page, size);
+    }
+
     @GetMapping("/{id}")
     public PropertyView get(@PathVariable UUID id) {
         return service.get(id);

@@ -2,6 +2,7 @@ package com.elyashevich.utills.auth;
 
 import com.elyashevich.dto.exception.AppException;
 import com.elyashevich.dto.exception.AppExceptionCode;
+import com.elyashevich.dto.user.Role;
 import com.elyashevich.dto.user.UserSession;
 import com.elyashevich.utills.configuration.AuthProperties;
 import io.jsonwebtoken.Claims;
@@ -82,6 +83,19 @@ public class JwtServiceImpl implements JwtService {
     @Override
     public UUID extractUserId(String token) {
         return extractUserId(token, JwtType.ACCESS);
+    }
+
+    @Override
+    public Role extractRole(String token) {
+        Object claim = extractClaim(token, JwtType.ACCESS, claims -> claims.get("role"));
+        if (!(claim instanceof String role)) {
+            throw new AppException(AppExceptionCode.EX401);
+        }
+        try {
+            return Role.valueOf(role);
+        } catch (IllegalArgumentException exception) {
+            throw new AppException(AppExceptionCode.EX401);
+        }
     }
 
     @Override
