@@ -1,5 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+
 spring:
   application:
     name: gateway
   config:
     import: optional:configserver:http://127.0.0.1:8888
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-ms-auth
+              uri: lb://user-ms
+              predicates:
+                - Path=/api/auth/**
+            - id: user-ms-users
+              uri: lb://user-ms
+              predicates:
+                - Path=/api/users/**
+            - id: user-ms-otp
+              uri: lb://user-ms
+              predicates:
+                - Path=/api/v1/otp/**
+            - id: property-ms
+              uri: lb://property-ms
+              predicates:
+                - Path=/api/properties/**
+            - id: rental-ms
+              uri: lb://rental-ms
+              predicates:
+                - Path=/api/rentals/**
+            - id: payment-ms
+              uri: lb://payment-ms
+              predicates:
+                - Path=/api/balance/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    register-with-eureka: true
+    fetch-registry: true
+
+logging:
+  structured:
+    format:
+      console: ecs

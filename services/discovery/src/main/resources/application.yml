@@ -12,3 +12,8 @@ eureka:
     fetch-registry: false
     jersey:
       enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs

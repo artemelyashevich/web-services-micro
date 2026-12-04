@@ -41,7 +41,8 @@ class CommunicationMsApplicationTest {
                 "app.communication.enabled=true",
                 "app.audit.enabled=true",
                 "app.grpc.port=0",
-                "app.grpc.token=integration-test-grpc-shared-secret")
+                "app.grpc.token=integration-test-grpc-shared-secret",
+                "eureka.client.enabled=false")
             .run(context -> {
                 assertThat(context).hasNotFailed();
                 assertThat(context).hasSingleBean(OtpService.class);

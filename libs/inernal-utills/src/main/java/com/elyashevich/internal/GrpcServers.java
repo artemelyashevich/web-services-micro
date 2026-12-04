@@ -28,8 +28,7 @@ public final class GrpcServers {
                 public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(ServerCall<ReqT, RespT> call,
                         Metadata headers, ServerCallHandler<ReqT, RespT> next) {
                     String supplied = headers.get(TOKEN);
-                    if (supplied == null ||
-                            !MessageDigest.isEqual(expected, supplied.getBytes(StandardCharsets.US_ASCII))) {
+                    if (supplied == null || !MessageDigest.isEqual(expected, supplied.getBytes(StandardCharsets.US_ASCII))) {
                         call.close(Status.UNAUTHENTICATED, new Metadata());
                         return new ServerCall.Listener<>() { };
                     }

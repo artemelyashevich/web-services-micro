@@ -24,6 +24,11 @@ spring:
     publisher-returns: true
     connection-timeout: 5s
 
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
 management:
   endpoints:
     web:

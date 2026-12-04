@@ -1,13 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/communication-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/discovery/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/dto/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/inernal-utills/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/dto/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/inernal-utills/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/rabbit-utills/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/libs/utills/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parent/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parent/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/payment-ms/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/property-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/rabbit-utills/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/rental-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/communication-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/config-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/discovery/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/payment-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/property-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/rental-ms/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/services/user-ms/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/user-ms/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/utills/src/main/java" charset="UTF-8" />
   </component>

@@ -10,3 +10,8 @@ spring:
           search-locations: classpath:/config
 server:
   port: 8888
+
+logging:
+  structured:
+    format:
+      console: ecs
