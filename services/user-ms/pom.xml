@@ -7,7 +7,7 @@
         <groupId>com.elyashevich</groupId>
         <artifactId>real-estate-parent</artifactId>
         <version>${revision}</version>
-        <relativePath>../parent/pom.xml</relativePath>
+        <relativePath>../../parent/pom.xml</relativePath>
     </parent>
 
     <groupId>com.elyashevich.user_ms</groupId>

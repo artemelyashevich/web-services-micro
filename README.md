@@ -9,12 +9,14 @@
 | `rental-ms` | 8083 | `rental_db` | Бронирование, отмена, статус аренды и оплаты |
 | `payment-ms` | 8084 | `payment_db` | Балансы, тестовое пополнение, имитация оплаты |
 
-При создании аренды `rental-ms` вызывает `UserDirectory.GetUser` и `PropertyCatalog.GetProperty` по gRPC. Общая библиотека [inernal-utills](inernal-utills) содержит [схемы Protobuf](inernal-utills/src/main/proto/directories.proto), клиенты, проверку внутренних вызовов и контракты сообщений. Каталог кэширует карточки в Redis на 10 минут. Ключ включает версию записи, поэтому после изменения карточки устаревшие ключи перестают использоваться. При недоступности Redis карточка читается из PostgreSQL.
+При создании аренды `rental-ms` вызывает `UserDirectory.GetUser` и `PropertyCatalog.GetProperty` по gRPC. Общая библиотека [inernal-utills](libs/inernal-utills) содержит [схемы Protobuf](libs/inernal-utills/src/main/proto/directories.proto), клиенты, проверку внутренних вызовов и контракты сообщений. Каталог кэширует карточки в Redis на 10 минут. Ключ включает версию записи, поэтому после изменения карточки устаревшие ключи перестают использоваться. При недоступности Redis карточка читается из PostgreSQL.
+
+Отдельно в репозитории живёт [`communication-ms`](services/communication-ms) — почтовые уведомления и OTP поверх RabbitMQ/Redis, плюс инфраструктурные сервисы `gateway`/`discovery`/`config-server`. Модули библиотек лежат в [`libs/`](libs), микросервисы — в [`services/`](services).
 
 ## Сборка и локальный запуск
 
 ```bash
-./user-ms/mvnw -f parent/pom.xml verify
+./services/user-ms/mvnw -f parent/pom.xml verify
 docker compose up --build -d
 ```
 

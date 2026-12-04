@@ -35,18 +35,18 @@
     </properties>
 
     <modules>
-        <module>../config-server</module>
-        <module>../discovery</module>
-        <module>../gateway</module>
-        <module>../user-ms</module>
-        <module>../communication-ms</module>
-        <module>../utills</module>
-        <module>../rabbit-utills</module>
-        <module>../dto</module>
-        <module>../inernal-utills</module>
-        <module>../property-ms</module>
-        <module>../rental-ms</module>
-        <module>../payment-ms</module>
+        <module>../libs/dto</module>
+        <module>../libs/utills</module>
+        <module>../libs/rabbit-utills</module>
+        <module>../libs/inernal-utills</module>
+        <module>../services/config-server</module>
+        <module>../services/discovery</module>
+        <module>../services/gateway</module>
+        <module>../services/user-ms</module>
+        <module>../services/communication-ms</module>
+        <module>../services/property-ms</module>
+        <module>../services/rental-ms</module>
+        <module>../services/payment-ms</module>
     </modules>
 
     <dependencies>

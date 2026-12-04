@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <artifactId>disovery</artifactId>
+    <artifactId>gateway</artifactId>
 
     <build>
         <plugins>
@@ -20,11 +20,15 @@
         </dependency>
 
         <dependency>
-            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+            <artifactId>spring-cloud-starter-config</artifactId>
             <groupId>org.springframework.cloud</groupId>
         </dependency>
         <dependency>
-            <artifactId>spring-cloud-starter-config</artifactId>
+            <artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
+            <groupId>org.springframework.cloud</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
             <groupId>org.springframework.cloud</groupId>
         </dependency>
     </dependencies>
@@ -35,7 +39,8 @@
         <groupId>com.elyashevich</groupId>
         <artifactId>real-estate-parent</artifactId>
         <version>${revision}</version>
-        <relativePath>../parent/pom.xml</relativePath>
+        <relativePath>../../parent/pom.xml</relativePath>
     </parent>
+
 
 </project>

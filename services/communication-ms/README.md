@@ -10,8 +10,9 @@ Adjust `JAVA_HOME` to your JDK 25 installation. In IntelliJ IDEA, also select JD
 as the Maven runner JRE. The `-am` option builds the local dependencies alongside the service.
 
 `communication-ms` owns OTP generation, Redis challenge state, verification, rate limits and confirmation tokens.
-`user-ms` calls these operations through RabbitMQ request/reply; OTP email delivery and ordinary email notifications
-use the asynchronous notification queue. The HTTP authentication API remains in `user-ms`.
+OTP email delivery and ordinary email notifications use the asynchronous notification queue. The HTTP
+authentication API remains in `user-ms`, which currently registers/logs in without an OTP step; the OTP
+capability here is standalone pending the planned gRPC wiring between the two services.
 
 Configure `RABBITMQ_HOST`, `RABBITMQ_PORT`, `RABBITMQ_USERNAME`, `RABBITMQ_PASSWORD`, `RABBITMQ_VHOST`,
 `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`,
