@@ -44,6 +44,11 @@ spring:
 app:
   communication:
     enabled: true
+  audit:
+    enabled: true
   notification:
     from: ${SMTP_FROM:no-reply@localhost}
     email-from: ${SMTP_FROM:no-reply@localhost}
+  grpc:
+    port: ${GRPC_PORT:9093}
+    token: ${GRPC_TOKEN}

@@ -13,6 +13,10 @@ spring:
     password: ${DB_PASSWORD:estate}
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
@@ -56,3 +60,5 @@ app:
     token: ${GRPC_TOKEN}
     users-target: ${USERS_GRPC_TARGET:localhost:9091}
     properties-target: ${PROPERTIES_GRPC_TARGET:localhost:9092}
+  lock:
+    enabled: true

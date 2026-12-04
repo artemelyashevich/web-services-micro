@@ -55,3 +55,4 @@ app:
   grpc:
     port: ${GRPC_PORT:9091}
     token: ${GRPC_TOKEN}
+    communication-target: ${COMMUNICATION_GRPC_TARGET:localhost:9093}

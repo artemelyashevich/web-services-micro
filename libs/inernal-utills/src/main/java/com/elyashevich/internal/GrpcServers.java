@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 
 public final class GrpcServers {
 
-    static final Metadata.Key<String> TOKEN = Metadata.Key.of("x-internal-token", Metadata.ASCII_STRING_MARSHALLER);
+    public static final Metadata.Key<String> TOKEN = Metadata.Key.of("x-internal-token", Metadata.ASCII_STRING_MARSHALLER);
 
     private GrpcServers() {
     }
@@ -41,7 +41,7 @@ public final class GrpcServers {
             .start();
     }
 
-    static void requireToken(String token) {
+    public static void requireToken(String token) {
         if (token == null || !token.matches("[!-~]{24,}")) {
             throw new IllegalArgumentException("app.grpc.token must contain at least 24 printable ASCII characters");
         }

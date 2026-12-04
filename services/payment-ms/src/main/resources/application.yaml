@@ -18,6 +18,10 @@ spring:
     password: ${DB_PASSWORD:estate}
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
@@ -60,3 +64,7 @@ app:
   auth:
     access-secret: ${JWT_ACCESS_SECRET}
     refresh-secret: ${JWT_REFRESH_SECRET}
+  audit:
+    enabled: true
+  lock:
+    enabled: true

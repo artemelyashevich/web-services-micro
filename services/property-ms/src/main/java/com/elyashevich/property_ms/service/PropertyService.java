@@ -7,6 +7,8 @@ import com.elyashevich.property_ms.dto.PropertyView;
 import com.elyashevich.property_ms.model.Property;
 import com.elyashevich.property_ms.repository.PropertyRepository;
 import com.elyashevich.property_ms.repository.PropertySearch;
+import com.elyashevich.utills.audit.AuditContext;
+import com.elyashevich.utills.audit.LogAudit;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -48,19 +50,26 @@ public class PropertyService {
     }
 
     @Transactional
+    @LogAudit("PROPERTY_CREATED")
     public PropertyView create(UUID ownerId, PropertyRequest request) {
-        return PropertyView.from(properties.saveAndFlush(new Property(ownerId, request)));
+        Property property = properties.saveAndFlush(new Property(ownerId, request));
+        AuditContext.targetId(property.getId().toString());
+        return PropertyView.from(property);
     }
 
     @Transactional
+    @LogAudit("PROPERTY_UPDATED")
     public PropertyView update(UUID id, UUID ownerId, PropertyRequest request) {
+        AuditContext.targetId(id.toString());
         Property property = ownedProperty(id, ownerId);
         property.update(request);
         return PropertyView.from(properties.saveAndFlush(property));
     }
 
     @Transactional
+    @LogAudit("PROPERTY_DELETED")
     public void delete(UUID id, UUID ownerId) {
+        AuditContext.targetId(id.toString());
         ownedProperty(id, ownerId).delete();
     }
 

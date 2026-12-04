@@ -25,11 +25,9 @@ public class CommunicationAutoConfiguration extends AbstractRabbitTopologyConfig
     @Bean
     public Declarables communicationTopology() {
         DirectExchange exchange = new DirectExchange(CommunicationTopology.EXCHANGE, true, false);
-        Queue otp = durableQueue(CommunicationTopology.OTP_QUEUE, CommunicationTopology.DEAD_QUEUE);
         Queue notifications = durableQueue(CommunicationTopology.NOTIFICATION_QUEUE, CommunicationTopology.DEAD_QUEUE);
         Queue dead = deadLetterQueue(CommunicationTopology.DEAD_QUEUE, java.time.Duration.ofHours(1));
-        return new Declarables(exchange, otp, notifications, dead,
-            BindingBuilder.bind(otp).to(exchange).with(CommunicationTopology.OTP_ROUTING_KEY),
+        return new Declarables(exchange, notifications, dead,
             BindingBuilder.bind(notifications).to(exchange).with(CommunicationTopology.NOTIFICATION_ROUTING_KEY));
     }
 

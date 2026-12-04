@@ -124,6 +124,14 @@
             <artifactId>jboss-logging</artifactId>
             <groupId>org.jboss.logging</groupId>
         </dependency>
+        <dependency>
+            <artifactId>spring-aop</artifactId>
+            <groupId>org.springframework</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>aspectjweaver</artifactId>
+            <groupId>org.aspectj</groupId>
+        </dependency>
     </dependencies>
 
 </project>

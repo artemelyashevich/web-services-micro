@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package realestate.internal.v1.otp;
+option java_package = "com.elyashevich.internal.grpc";
+option java_multiple_files = true;
+
+enum OtpType {
+  EMAIL_VERIFICATION = 0;
+  LOGIN = 1;
+}
+
+service Otp {
+  rpc Prepare(PrepareOtpRequest) returns (PrepareOtpReply);
+  rpc Verify(VerifyOtpRequest) returns (VerifyOtpReply);
+  rpc Confirm(ConfirmOtpRequest) returns (ConfirmOtpReply);
+  rpc Consume(ConsumeOtpRequest) returns (ConsumeOtpReply);
+}
+
+message PrepareOtpRequest {
+  string user_id = 1;
+  string email = 2;
+  OtpType type = 3;
+}
+message PrepareOtpReply {
+  string request_id = 1;
+  int64 expires_in_seconds = 2;
+  int64 resend_after_seconds = 3;
+}
+
+message VerifyOtpRequest {
+  string request_id = 1;
+  string code = 2;
+  OtpType type = 3;
+}
+message VerifyOtpReply {
+  string user_id = 1;
+}
+
+message ConfirmOtpRequest {
+  string request_id = 1;
+  string code = 2;
+}
+message ConfirmOtpReply {
+  string confirmation_token = 1;
+  OtpType type = 2;
+  int64 expires_in_seconds = 3;
+}
+
+message ConsumeOtpRequest {
+  string confirmation_token = 1;
+  OtpType type = 2;
+}
+message ConsumeOtpReply {
+  string user_id = 1;
+}

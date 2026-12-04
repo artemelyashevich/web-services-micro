@@ -35,6 +35,7 @@ services:
       <<: *app-env
       DB_URL: jdbc:postgresql://user-db:5432/user_db
       GRPC_PORT: 9090
+      COMMUNICATION_GRPC_TARGET: communication-ms:9090
     depends_on:
       user-db:
         condition: service_healthy
@@ -87,6 +88,22 @@ services:
     ports:
       - "127.0.0.1:8084:8084"
 
+  communication-ms:
+    <<: *app
+    command: ["java", "-jar", "/app/communication-ms.jar"]
+    environment:
+      <<: [*app-env, *rabbit-env]
+      DB_URL: jdbc:postgresql://communication-db:5432/communication_db
+      GRPC_PORT: 9090
+      REDIS_HOST: redis
+    depends_on:
+      communication-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
   user-db:
     <<: *db
     environment:
@@ -118,6 +135,14 @@ services:
       POSTGRES_DB: payment_db
     volumes:
       - payment-data:/var/lib/postgresql/data
+
+  communication-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      POSTGRES_DB: communication_db
+    volumes:
+      - communication-data:/var/lib/postgresql/data
 
   redis:
     image: redis:7-alpine
@@ -168,6 +193,7 @@ volumes:
   property-data:
   rental-data:
   payment-data:
+  communication-data:
   rabbit-data:
   prometheus-data:
   grafana-data:

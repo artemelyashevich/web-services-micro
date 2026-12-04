@@ -12,6 +12,10 @@
     <dependencies>
         <dependency>
             <groupId>com.elyashevich</groupId>
+            <artifactId>inernal-utills</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.elyashevich</groupId>
             <artifactId>utills</artifactId>
         </dependency>
         <dependency>

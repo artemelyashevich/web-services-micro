@@ -36,7 +36,7 @@ public abstract class AbstractIdempotentRabbitConsumer<T> {
         String owner = UUID.randomUUID().toString();
         boolean acquired = false;
         try {
-            T value = Objects.requireNonNull(codec.decode(message.getBody(), type));
+            T value = decode(message);
             validate(value);
             String id = messageId(value);
             if (id == null || id.isBlank() || id.length() > 255) throw new IllegalArgumentException();
@@ -61,7 +61,15 @@ public abstract class AbstractIdempotentRabbitConsumer<T> {
                     // The lease expires independently; never expose storage/message details.
                 }
             }
-            throw new AmqpRejectAndDontRequeueException("RabbitMQ message processing failed");
+            throw new AmqpRejectAndDontRequeueException("RabbitMQ message processing failed", exception);
+        }
+    }
+
+    private T decode(Message message) {
+        try {
+            return Objects.requireNonNull(codec.decode(message.getBody(), type));
+        } catch (RuntimeException exception) {
+            throw new IllegalArgumentException(exception);
         }
     }
 }

@@ -17,6 +17,14 @@ spring:
       port: ${REDIS_PORT:6379}
       connect-timeout: 500ms
       timeout: 500ms
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:estate}
+    password: ${RABBITMQ_PASSWORD:estate}
+    connection-timeout: 3s
+    publisher-confirm-type: correlated
+    publisher-returns: true
 server:
   port: ${SERVER_PORT:8082}
 management:
@@ -45,3 +53,5 @@ app:
   grpc:
     port: ${GRPC_PORT:9092}
     token: ${GRPC_TOKEN}
+  audit:
+    enabled: true

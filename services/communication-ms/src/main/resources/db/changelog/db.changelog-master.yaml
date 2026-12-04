@@ -3,3 +3,5 @@ databaseChangeLog:
       file: db/changelog/changes/001-init-notification-schema.sql
   - include:
       file: db/changelog/changes/002-notification-delivery-expiry.sql
+  - include:
+      file: db/changelog/changes/003-init-audit-log-schema.sql

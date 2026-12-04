@@ -2,6 +2,7 @@ package com.elyashevich.payment_ms;
 
 import com.elyashevich.internal.PaymentRequest;
 import com.elyashevich.internal.PaymentResult;
+import com.elyashevich.utills.lock.DistributedLock;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.slf4j.Logger;
@@ -31,6 +32,7 @@ class PaymentLedger {
             .orElse(0L);
     }
 
+    @DistributedLock(key = "#user")
     @Transactional
     public long topUp(UUID user, UUID key, long amountCents) {
         createAndLockBalance(user);

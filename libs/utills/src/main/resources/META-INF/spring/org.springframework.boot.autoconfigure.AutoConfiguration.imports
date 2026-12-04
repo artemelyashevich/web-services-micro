@@ -1,3 +1,4 @@
 com.elyashevich.utills.configuration.JwtAutoConfiguration
-com.elyashevich.utills.configuration.OtpAutoConfiguration
 com.elyashevich.utills.configuration.CommunicationAutoConfiguration
+com.elyashevich.utills.configuration.LockAutoConfiguration
+com.elyashevich.utills.configuration.AuditAutoConfiguration

@@ -2,6 +2,7 @@ package com.elyashevich.rental_ms;
 
 import com.elyashevich.internal.InternalClients;
 import com.elyashevich.internal.grpc.PropertyReply;
+import com.elyashevich.utills.lock.DistributedLock;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import java.sql.SQLException;
@@ -32,6 +33,7 @@ class RentalService {
         this.clock = clock;
     }
 
+    @DistributedLock(key = "#property")
     Rental create(UUID tenant, UUID property, LocalDate start, LocalDate end) {
         long days = ChronoUnit.DAYS.between(start, end);
         if (start.isBefore(LocalDate.now(clock)) || days < 1 || days > MAX_DAYS) {
